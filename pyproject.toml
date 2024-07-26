@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corelocker"
+version = "0.1.0"
+description = "PyTorch demo implementation of CoreLocker: Neuron-level Usage Control."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+[project.optional-dependencies]
+dev = [
+    "numpy",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["corelocker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
